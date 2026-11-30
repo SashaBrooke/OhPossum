@@ -309,14 +309,14 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |ID|Risk|Likelihood|Impact|Assessment|Mitigation|Stage|Status|
 |---|---|---|---|---|---|---|---|
 |RK-1|Data corruption & noise when transmitting USB through slip ring|Medium|High|Low fidelity, small scope test: Feed USB data through slip ring, check for data corruption & noise|Change implementation from USB to UART protocol|STG-1&2|Pending assessment|
-|RK-2|Data corruption & noise when transmitting ethernet through slip ring|Medium|High|Low fidelity, small scope test: Feed ethernet data through slip ring, check for data corruption & noise|Change implementation from USB to UART protocol, this would affect video streaming functionality|STG-1&2|Pending assessment|
-|RK-3|Motor overheats/stalls from continuous tracking|Medium|Medium|Tune the motors, check success during TC-ALL-03|Set maximum engagement time post findings in assessment and TC-ALL-03|All|Pending assessment|
+|RK-2|Data corruption & noise when transmitting Ethernet through slip ring|Medium|High|Low fidelity, small scope test: Feed Ethernet data through slip ring, check for data corruption & noise|Change implementation from Ethernet to UART protocol (this would prevent video streaming functionality)|STG-1&2|Pending assessment|
+|RK-3|Motor overheats/stalls from continuous tracking|Medium|Medium|Initial temperature testing under simulated operation conditions. Tune the motors, check success during TC-ALL-03. Ongoing temperature monitor built into The System.|Set maximum engagement time post findings in assessment and TC-ALL-03|All|Pending assessment|
 |RK-4|Water contacts live electronics|Medium|High|Test: Ensure electronics or electrical housings are rated per SR-02|E-STOP?|STG-3|Pending task creation|
-|RK-5|False target triggers unwanted fire|Medium|Low|n/a|Accept risk|STG-3|Pending task creation|
-|RK-6|Loss of target tracking|Medium|Low|n/a|Accept risk|STG-2|Pending task creation|
-|RK-8|Turret tips over during extreme or quick sweeps||||||Pending task creation|
-|RK-9|3D printed gears fail||||||Pending task creation|
-|RK-10|Software hangs but leaves system active (motors & deterrent)||||||Pending task creation|
-|RK-11|Electrical engineering failure due to lack of discipline knowledge|Medium|High|||All|Pending task creation|
-|RK-12|Difficulty/inability to update firmware due to physical access||||||Pending task creation|
-|RK-13|Electrical component failure, and lack of modularity/ability to easily replace|||||All|Pending task creation|
+|RK-5|False target triggers unwanted fire|Medium|Low|None|Accept risk|STG-3|Pending task creation|
+|RK-6|Loss of target tracking|Medium|Low|None|Accept risk|STG-2|Pending task creation|
+|RK-8|Turret tips over during extreme or quick sweeps|Medium|Medium|None|Fasten the base of The System to a mounting platform during operation|All|Pending task creation|
+|RK-9|3D printed gears fail|Low|High|Repeated fast movement stress-test|Investigate different print filaments or alternatively consider metal components|All|Pending task creation|
+|RK-10|Software hangs but leaves system active (motors & deterrent)|Low|Medium|None|Thorough code review. Accept residual risk.|STG-3|Pending task creation|
+|RK-11|Electrical engineering failure due to lack of discipline knowledge|Medium|High|None|Review critical aspects (e.g. power-related) with industry expert|All|Pending task creation|
+|RK-12|Difficulty/inability to update firmware due to physical access|Medium|High|None|Mitigations could include: <br>- Incorporating debug probe into system design and providing access via direct (non-slipring) USB <br>- Assuming USB connection from the video processor board and the control system board and ethernet connection to the video processor board, SSH into video processor board and perform some flash sequence from there. Would require hardware/electrical design to access the BOOT/ENABLE (I think) pins on the control system board. <br>- Include a physical access port for reprogramming <br>- Ensure design can be easily disassembled|STG-2&3|Pending task creation|
+|RK-13|Electrical component failure, and lack of modularity/ability to easily replace|Low|Medium|Monitor over time|Ensure The System can be easily disassembled and select replaceable components|All|Pending task creation|

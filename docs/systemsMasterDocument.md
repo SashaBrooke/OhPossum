@@ -205,16 +205,47 @@ Camera via USB to Raspberry Pi? Ethernet (I can't remember lol)
 Controls/e-stop etc. 
 
 ## System Design Document (SDD) (TODO: SASHA)
-### Pan-Axis Design (TODO: SASHA)
+### Stage 1: Pan-Axis Design
+#### Electrical
+|Design Decision|Rationale|
+|---|---|
+|Axis Rotation Motors: DC motors|We already had high quality, high torque motors, DC motors allow for a more compact design|
 
-#### Design Trade-Offs (TODO: SASHA)
+#### Software
+|Design Decision|Rationale|
+|---|---|
 
-### Tilt-Axis Design 
+#### Mechanical 
+|Design Decision|Rationale|
+|---|---|
 
-#### Design Trade-Offs
+### Stage 2: Dual-Axis Design 
+#### Electrical
+|Design Decision|Rationale|
+|---|---|
 
 
-## Hardware Component Selection (TODO: SASHA)
+#### Software
+|Design Decision|Rationale|
+|---|---|
+
+#### Mechanical 
+|Design Decision|Rationale|
+|---|---|
+
+### Stage 3: Dual-Axis with Deterrent Design 
+#### Electrical
+|Design Decision|Rationale|
+|---|---|
+
+
+#### Software
+|Design Decision|Rationale|
+|---|---|
+
+#### Mechanical 
+|Design Decision|Rationale|
+|---|---|
 
 ## Verification & Validation Plan
 Verification runs in 3 staged efforts to match the build strategy: stage 1 verifies the pan-axis (single-axis) prototype, stage 2 verifies the dual axis prototype, stage 3 verifies the dual axis prototype with deterrent functionality. Methods are Test, Demonstration, Inspection and Analysis. 
@@ -275,17 +306,17 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 
 ## Risk Register
 ### Risks/Likelihood/Impact/Mitigation (TODO: SASHA)
-|ID|Risk|Likelihood|Impact|Mitigation|Stage|Status|
-|---|---|---|---|---|---|---|
-|RK-1|Data corruption & noise when transmitting USB through slip ring|Medium|High|Low fidelity, small scope test: Feed USB data through slip, check for data corruption & noise|STG-1&2|Pending mitigation|
-|RK-2|Data corruption & noise when transmitting ethernet through slip ring|Medium|High|Low fidelity, small scope test: Feed ethernet data through slip, check for data corruption & noise|STG-1&2|Pending mitigation|
-|RK-3|Motor overheats/stalls from continuous tracking|Medium|Medium|Tune the motors, check success during TC-ALL-03|All|Pending mitigation|
-|RK-4|Water contacts live electronics|Medium|High|Ensure electronics or electrical housings are rated per SR-02|STG-3|Pending task creation|
-|RK-5|False target triggers unwanted fire|Medium|Low||STG-3|Pending task creation|
-|RK-6|Loss of target tracking|Medium|Low||STG-2|Pending task creation|
-|RK-8|Turret tips over during extreme or quick sweeps|||||Pending task creation|
-|RK-9|3D printed gears fail|||||Pending task creation|
-|RK-10|Software hangs but leaves system active (motors & deterrent)|||||Pending task creation|
-|RK-11|Electrical engineering failure due to lack of discipline knowledge|Medium|High||All|Pending task creation|
-|RK-12|Difficulty/inability to update firmware due to physical access|||||Pending task creation|
-|RK-13|Electrical component failure, and lack of modularity/ability to easily replace||||All|Pending task creation|
+|ID|Risk|Likelihood|Impact|Assessment|Mitigation|Stage|Status|
+|---|---|---|---|---|---|---|---|
+|RK-1|Data corruption & noise when transmitting USB through slip ring|Medium|High|Low fidelity, small scope test: Feed USB data through slip ring, check for data corruption & noise|Change implementation from USB to UART protocol|STG-1&2|Pending assessment|
+|RK-2|Data corruption & noise when transmitting ethernet through slip ring|Medium|High|Low fidelity, small scope test: Feed ethernet data through slip ring, check for data corruption & noise|Change implementation from USB to UART protocol, this would affect video streaming functionality|STG-1&2|Pending assessment|
+|RK-3|Motor overheats/stalls from continuous tracking|Medium|Medium|Tune the motors, check success during TC-ALL-03|Set maximum engagement time post findings in assessment and TC-ALL-03|All|Pending assessment|
+|RK-4|Water contacts live electronics|Medium|High|Test: Ensure electronics or electrical housings are rated per SR-02|E-STOP?|STG-3|Pending task creation|
+|RK-5|False target triggers unwanted fire|Medium|Low|n/a|Accept risk|STG-3|Pending task creation|
+|RK-6|Loss of target tracking|Medium|Low|n/a|Accept risk|STG-2|Pending task creation|
+|RK-8|Turret tips over during extreme or quick sweeps||||||Pending task creation|
+|RK-9|3D printed gears fail||||||Pending task creation|
+|RK-10|Software hangs but leaves system active (motors & deterrent)||||||Pending task creation|
+|RK-11|Electrical engineering failure due to lack of discipline knowledge|Medium|High|||All|Pending task creation|
+|RK-12|Difficulty/inability to update firmware due to physical access||||||Pending task creation|
+|RK-13|Electrical component failure, and lack of modularity/ability to easily replace|||||All|Pending task creation|

@@ -199,11 +199,10 @@ Mounts etc.
 ### Electrical Interfaces (TODO: SASHA)
 Power rails, signal lines.
 
-### Data/Comms Interfaces (TODO: SASHA)
+### Data/Comms Interfaces 
 Protocols.
 
-<img src="../docs/dataICDv1.svg>" alt="Data ICD - Auto-Tracking Turret" width="900">
-![Data ICD - Auto-Tracking Turret](.../dataICDv1.svg)
+![Data ICD - Auto-Tracking Turret](dataICDv1.png)
 
 ### Human/Machine Interfaces (TODO: SASHA)
 Controls/e-stop etc. 
@@ -257,6 +256,12 @@ Controls/e-stop etc.
 
 ## Verification & Validation Plan
 Verification runs in 3 staged efforts to match the build strategy: stage 1 verifies the pan-axis (single-axis) prototype, stage 2 verifies the dual axis prototype, stage 3 verifies the dual axis prototype with deterrent functionality. Methods are Test, Demonstration, Inspection and Analysis. 
+
+**Note**
+- T = Test - record quantitative data to very performance against pass/fail criteria
+- D = Demonstration - operate described system in specified environment to visually observe functionality/behaviour 
+- I = Inspection - examine hardware, software or documentation to confirm compliance, doesn't require operation of the system
+- A = Analysis - uses mathematical models, simulations, calculations to predict behaviour and verify requirements 
 ### Test Cases & Scenarios
 #### Test Environments 
 |ID|Environment|Setup|
@@ -265,52 +270,49 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |TE-2|Bench (dual axis)|Desktop, bench PSU, moving or fixed target, automatic tracking|
 |TE-3|Analysis/Simulation/CAD|Torque/stress and thermal checks for analysis-verified items|
 |TE-4|Outdoors|Covered area, water resovoir, splash-safe layout|
-#### Test Cases Affecting All Stages 
-|Test|Verifies|Pre-Condition|Acceptance Criteria|Environment|
-|---|---|---|---|---|
-|TC-ALL-01|FR-07|The System is in motion and deterrent is active (if applicable - STG-3)|Test The System in MANUAL, AUTO-TRACK or AUTO-TRACK DETERRENT ENABLED modes, when pre-condition is met and user triggers E-STOP, time to de-energize actuators and deterrent (if applicable - STG-3) must be <200ms|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)|
-|TC-ALL-02|RL-01|Nil|Demonstration of The System in MANUAL, AUTO-TRACK or AUTO-TRACK DETERRENT ENABLED modes, with 1 target engagement >=20 seconds every minute for 10 minutes without any loss of function|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)| 
-|TC-ALL-03|RL-02|During RL-01 test run|Test no electrical components in The System BOM exceeds temperature ranges and/or durations listed in their individual data sheets|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)|
-|TC-ALL-04|RL-04||||
-|TC-ALL-05|SR-01||||
-|TC-ALL-06|SR-03||||
-|TC-ALL-07|SR-04||||
-|TC-ALL-08|ItR-01||||
+#### Test Cases Affecting All Stages - Re-run at every stage
+|Test|Verifies|Method|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|
+|---|---|---|---|---|---|---|
+|TC-ALL-01|FR-07|T|The System is in motion and deterrent is active (if applicable - STG-3)|Test The System in MANUAL, AUTO-TRACK or AUTO-TRACK DETERRENT ENABLED modes, when pre-condition is met and user triggers E-STOP, time to de-energize actuators and deterrent (if applicable - STG-3) must be <200ms|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
+|TC-ALL-02|RL-01|D|Nil|Demonstration of The System in MANUAL, AUTO-TRACK or AUTO-TRACK DETERRENT ENABLED modes, with 1 target engagement >=20 seconds every minute for 10 minutes without any loss of function|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
+|TC-ALL-03|RL-02|T|During RL-01 test run|Test no electrical components in The System BOM exceeds temperature ranges and/or durations listed in their individual data sheets|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
+|TC-ALL-04|RL-04|D|The System is running in MANUAL, AUTO-TRACK or AUTO-TRACK DETERRENT ENABLED mode|Power interrrupted and restored 5 times; system returns to STANDBY mode each time with no manual reconfiguration|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
+|TC-ALL-05|SR-01|D|A means to halt or hang the control software|With the software non-responsive, user pressing the E-STOP still removes power from the actuators and deterrent|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
+|TC-ALL-06|SR-03|D|System powered off|Power on 5 times; The System boots to STANDBY mode with the deterrent disabled every time|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
+|TC-ALL-07|SR-04|I|The System is fully assembled (for it's relevant engineering stage)|No accessible pinch point admits an object >=12mm at any time during operation|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
+|TC-ALL-08|ItR-01|I|Requrie datasheets|Every actuator accepts The System's PWM frequency (TBD Hz); values recorded|TE-3||
 #### Stage 1 - Pan-Axis (Single-Axis) Test Cases
-|Test|Verifies|Pre-Condition|Acceptance Criteria|Environment|
-|---|---|---|---|---|
-|TC-STG1-01|PrR-01||||
-|TC-STG1-02|||||
-|TC-STG1-03|||||
-|TC-STG1-04|||||
-|TC-STG1-05|||||
-|TC-STG1-06|||||
-|TC-STG1-07|||||
-|TC-STG1-08|||||
+|Test|Verifies|Method|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|
+|---|---|---|---|---|---|---|
+|TC-STG1-01|FR-03|T|Pan prototype powered; angle reference fixed to the pan axis; home position set|Command 0 degrees, +/- 45 degrees, +/- 90 degrees achieved within +/- 2 degrees at every point, repeat each position 3 times|TE-1||
+|TC-STG1-02|FR-05|D|Pan prototype with HMI connected|Operator commands 5 different pan positions from the HMI and the pan axis rotates to each|TE-1||
+|TC-STG1-03|PrR-04|T|Pan prototype; angle vs time logged|Commanded full speed sweep; measured angular velocity meets 1.67rad/s|TE-1||
+|TC-STG1-04|PrR-06|T|Pan prototype; soft and mechanical limits set; angle reference fitted|Total travel between the lesser of the hard and stop limits is >=180 degrees|TE-1||
+|TC-STG1-05|ItR-03|D|Nil|UI connects; sends commands and recieves telemetry; reconnects after a disconnect|TE-1||
 
 #### Stage 2 - Dual-Axis (Pan & Tilt) Test Cases
-|Test|Verifies|Pre-Condition|Acceptance Criteria|Environment|
-|---|---|---|---|---|
-|TC-STG2-01|||||
-|TC-STG2-02|||||
-|TC-STG2-03|||||
-|TC-STG2-04|||||
-|TC-STG2-05|||||
-|TC-STG2-06|||||
-|TC-STG2-07|||||
-|TC-STG2-08|||||
+|Test|Verifies|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|
+|---|---|---|---|---|---|
+|TC-STG2-01|PrR-01|T|Tracking loop running with a target present; loop timestamps logged|Median loop rate>= TBD Hz over >=60s|TE-2||
+|TC-STG2-02||||||
+|TC-STG2-03||||||
+|TC-STG2-04||||||
+|TC-STG2-05||||||
+|TC-STG2-06||||||
+|TC-STG2-07||||||
+|TC-STG2-08||||||
 
 #### Stage 3 - Dual-Axis, Deterrent Enabled Test Cases
-|Test|Verifies|Pre-Condition|Acceptance Criteria|Environment|
-|---|---|---|---|---|
-|TC-STG3-01|||||
-|TC-STG3-02|||||
-|TC-STG3-03|||||
-|TC-STG3-04|||||
-|TC-STG3-05|||||
-|TC-STG3-06|||||
-|TC-STG3-07|||||
-|TC-STG3-08|||||
+|Test|Verifies|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|
+|---|---|---|---|---|---|
+|TC-STG3-01||||||
+|TC-STG3-02||||||
+|TC-STG3-03||||||
+|TC-STG3-04||||||
+|TC-STG3-05||||||
+|TC-STG3-06||||||
+|TC-STG3-07||||||
+|TC-STG3-08||||||
 
 ## Risk Register
 ### Risks/Likelihood/Impact/Mitigation (TODO: SASHA)

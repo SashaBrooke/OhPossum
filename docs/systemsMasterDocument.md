@@ -198,9 +198,13 @@ flowchart TD
 Mounts etc. 
 ### Electrical Interfaces (TODO: SASHA)
 Power rails, signal lines.
+
 ### Data/Comms Interfaces (TODO: SASHA)
 Protocols.
-Camera via USB to Raspberry Pi? Ethernet (I can't remember lol)
+
+<img src="../docs/dataICDv1.svg>" alt="Data ICD - Auto-Tracking Turret" width="900">
+![Data ICD - Auto-Tracking Turret](.../dataICDv1.svg)
+
 ### Human/Machine Interfaces (TODO: SASHA)
 Controls/e-stop etc. 
 
@@ -210,6 +214,7 @@ Controls/e-stop etc.
 |Design Decision|Rationale|
 |---|---|
 |Axis Rotation Motors: DC motors|We already had high quality, high torque motors, DC motors allow for a more compact design|
+|Type of encoder selected||
 
 #### Software
 |Design Decision|Rationale|
@@ -218,6 +223,9 @@ Controls/e-stop etc.
 #### Mechanical 
 |Design Decision|Rationale|
 |---|---|
+|Changed axle shaft/bottom plate interface design from threaded to sliding with fasteners|The sliding implementation improves assembly dramatically, it is also much easier to finely tune tolerances|
+|Removal of limit switch stand-offs|Once the distances between the top plate and bottom plate were correct, the stand-offs were no longer necessary, allowing for a more simple, elegant design|
+|1st stage pan-axis design is open to the environment|Due to water-based deterrents not being introduced till stage 3, it was not worth complicating the initial design and slowing progress to design for something not currently within scope. Especially because it is expected that it will be easy to retrofit|
 
 ### Stage 2: Dual-Axis Design 
 #### Electrical
@@ -316,7 +324,7 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |RK-6|Loss of target tracking|Medium|Low|None|Accept risk|STG-2|Pending task creation|
 |RK-8|Turret tips over during extreme or quick sweeps|Medium|Medium|None|Fasten the base of The System to a mounting platform during operation|All|Pending task creation|
 |RK-9|3D printed gears fail|Low|High|Repeated fast movement stress-test|Investigate different print filaments or alternatively consider metal components|All|Pending task creation|
-|RK-10|Software hangs but leaves system active (motors & deterrent)|Low|Medium|None|Thorough code review. Accept residual risk.|STG-3|Pending task creation|
+|RK-10|Software hangs but leaves system active (motors & deterrent)|Low|Medium|None|Thorough code review, and hardware "E-STOP" which will cut all power to actuators. Accept residual risk.|STG-3|Pending task creation|
 |RK-11|Electrical engineering failure due to lack of discipline knowledge|Medium|High|None|Review critical aspects (e.g. power-related) with industry expert|All|Pending task creation|
 |RK-12|Difficulty/inability to update firmware due to physical access|Medium|High|None|Mitigations could include: <br>- Incorporating debug probe into system design and providing access via direct (non-slipring) USB <br>- Assuming USB connection from the video processor board and the control system board and ethernet connection to the video processor board, SSH into video processor board and perform some flash sequence from there. Would require hardware/electrical design to access the BOOT/ENABLE (I think) pins on the control system board. <br>- Include a physical access port for reprogramming <br>- Ensure design can be easily disassembled|STG-2&3|Pending task creation|
 |RK-13|Electrical component failure, and lack of modularity/ability to easily replace|Low|Medium|Monitor over time|Ensure The System can be easily disassembled and select replaceable components|All|Pending task creation|

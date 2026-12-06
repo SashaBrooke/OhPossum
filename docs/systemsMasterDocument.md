@@ -188,6 +188,7 @@ flowchart TD
   F6 -.-> F5
   F6 -.-> F7
 ```
+
 ### System Breakdown
 #### Mechanical/electrical/software
 
@@ -195,48 +196,57 @@ flowchart TD
 
 ## Interface Control Document (ICD)
 ### Mechanical Interfaces
-Mounts etc. 
+Mounts etc.
+
 ### Electrical Interfaces (TODO: SASHA)
 Power rails, signal lines.
 
 ### Data/Comms Interfaces 
-Protocols.
 
 ![Data ICD - Auto-Tracking Turret](dataICDv1.png)
 
 ### Human/Machine Interfaces (TODO: SASHA)
 Controls/e-stop etc. 
 
-## System Design Document (SDD) (TODO: SASHA)
+## System Design Document (SDD)
 ### Stage 1: Pan-Axis Design
 #### Electrical
-|Design Decision|Rationale|
+| Design Decision | Rationale |
 |---|---|
-|Axis Rotation Motors: DC motors|We already had high quality, high torque motors, DC motors allow for a more compact design|
-|Type of encoder selected||
+| Axis Rotation Motors: DC motors | We already had high quality, high torque motors, DC motors allow for a more compact design |
+| Axis Encoders: AS5600 | Cheap, common in similar projects, widely supported, simple, and achieve a resolution of ~0.09 degrees (sufficient for at least baseline testing) |
+| Axis Limit Switches | Already had these components. They perform the same function as other alternatives (e.g. hall effect sensors) but are extremely simple. |
+| Control Board: Raspberry Pi Pico | Already had this component. Relatively cheap and performant microcontroller, more than capable for this project. |
+| Use of sliprings | Already had access to high quality sliprings. Allows for full 360 degrees range of motion if desired. |
 
 #### Software
-|Design Decision|Rationale|
+| Design Decision | Rationale |
 |---|---|
+| Implementation Language: C (and C++ optionally) | Performant, low level flexibility, support via Pico SDK, and developer familiarity |
+| Comms Interface: USB | Fast data rates, supported by the Pico SDK, and simplifies comms/reprogramming into a single interface without the need for a Raspberry Pi Debug Probe |
+| Comms Data Serialisation: Protobuf | More structured (compared to initial plain ASCII message version), reduces code duplication |
+| Comms Data Framing: COBS | Allows for comms re-sync with low overhead (compared to HDLC, SLIP, etc) |
+| Execution Architecture: RTOS | Able to achieve the same 1000 Hz control loop timing as the initial bare metal implementation. Scales better when introducing new tasks (e.g. health/fault monitoring). Personal project learning experience. |
 
-#### Mechanical 
-|Design Decision|Rationale|
+#### Mechanical
+| Design Decision | Rationale |
 |---|---|
 |Changed axle shaft/bottom plate interface design from threaded to sliding with fasteners|The sliding implementation improves assembly dramatically, it is also much easier to finely tune tolerances|
 |Removal of limit switch stand-offs|Once the distances between the top plate and bottom plate were correct, the stand-offs were no longer necessary, allowing for a more simple, elegant design|
 |1st stage pan-axis design is open to the environment|Due to water-based deterrents not being introduced till stage 3, it was not worth complicating the initial design and slowing progress to design for something not currently within scope. Especially because it is expected that it will be easy to retrofit|
 
-### Stage 2: Dual-Axis Design 
+### Stage 2: Dual-Axis Design
 #### Electrical
+| Design Decision | Rationale |
+|---|---|
+| Video Processor Board: Raspberry Pi 5 + AI HAT+ | Already had the RPi5, with sufficient compute for non-accelerated project functionality. AI HAT+ selected as we wanted to run the object detection/tracking onboard the system. Seemed to be the most suitable component at the time for achieving 30+ FPS and simplest to integrate with the RPi5. |
+
+
+#### Software (TODO)
 |Design Decision|Rationale|
 |---|---|
 
-
-#### Software
-|Design Decision|Rationale|
-|---|---|
-
-#### Mechanical 
+#### Mechanical (TODO)
 |Design Decision|Rationale|
 |---|---|
 
@@ -330,3 +340,4 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |RK-11|Electrical engineering failure due to lack of discipline knowledge|Medium|High|None|Review critical aspects (e.g. power-related) with industry expert|All|Pending task creation|
 |RK-12|Difficulty/inability to update firmware due to physical access|Medium|High|None|Mitigations could include: <br>- Incorporating debug probe into system design and providing access via direct (non-slipring) USB <br>- Assuming USB connection from the video processor board and the control system board and ethernet connection to the video processor board, SSH into video processor board and perform some flash sequence from there. Would require hardware/electrical design to access the BOOT/ENABLE (I think) pins on the control system board. <br>- Include a physical access port for reprogramming <br>- Ensure design can be easily disassembled|STG-2&3|Pending task creation|
 |RK-13|Electrical component failure, and lack of modularity/ability to easily replace|Low|Medium|Monitor over time|Ensure The System can be easily disassembled and select replaceable components|All|Pending task creation|
+|RK-14|Unreliable/inconsistent/noisy power to the Raspberry Pi 5 via slip ring|Medium|High|Low fidelity, small scope test: Feed power/ground lines through slip ring, check RPi5 able to be powered reliably|House the RPi5 in the base of the system to allow for a direct power connection (investigate feasibility of passing camera lines through sliprings and extra hardware required - e.g. ribbon breakout)|STG-2&3|Pending task creation|

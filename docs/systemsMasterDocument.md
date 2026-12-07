@@ -57,11 +57,10 @@ Finally, deterrent functionality will be added to the system - this will be term
 |MANUAL|Operator drives pan/tilt and enables/disables deterrent | User selects manual mode / exits upon selection of any other state|
 |AUTO-TRACK|Detects and follows a target, deterrent disabled | User selects AUTO-TRACK mode / exits upon selection of another state|
 |AUTO-TRACK DETERRENT ENABLED|Detects and follows a target, when a valid target is locked, deterrent is enabled|User selects AUTO-TRACK DETERRENT ENABLED mode / exits upon selection of any other state|
-|EMERGENCY STOP|Emergency stop breaks motor & deterrent circuits, stopping motor motion and disabling deterrent |User enables emergency stop/user disables emergency stop and begins TBD restart process|
+|EMERGENCY STOP|Emergency stop breaks motor & deterrent circuits, stopping motor motion and disabling deterrent |User enables emergency stop/user disables emergency stop and begins restart process (re-power)|
 ### Support & Maintenance Needs
 - Consumables:
     - Refill water reservoir 
-    - Battery charging (TBD - not included in UC-1 or UC-2 but may be introduced in UC-3/4)
 - Diagnostics:
     - Session log - TBD
     - Status lights - TBD
@@ -69,10 +68,9 @@ Finally, deterrent functionality will be added to the system - this will be term
     - 3D printed items can be easily printed, or upgraded to machined metal parts at a later date
     - Motors - the loads and speeds are well within safe limits - therefore wear should be slowed
 - Design modularity:
-    - Ability to switch deterrent - TBD
-    - Ability to add another axis. Or ability to move in translation - TBD
+    - Ability to switch deterrent
+    - Ability to add another axis. Or ability to move in translation
 ## System Requirements Specification (SyRS) 
-# TODO: confirm all TBDs & complete TODOs
 **Note**
 - T = Test - record quantitative data to very performance against pass/fail criteria
 - D = Demonstration - operate described system in specified environment to visually observe functionality/behaviour 
@@ -111,14 +109,14 @@ Performance, reliability, safety.
 |ID|Requirement|Verification Method|Stage|
 |---|---|---|---|
 |RL-01|The System shall operate continuously for >=10 minutes without any loss of functionality|D|All|
-|RL-02|The System shall keep all electrical components described in TBD BOM within duty and thermal limits during continuous operation duration described in RL-01|T|All|
-|RL-03|On target loss >2 seconds, The Turret shall return to a pre-defined home/search state (TBD) without oscillation|D|STG-2&3|
+|RL-02|The System shall keep all electrical components described in BOM within duty and thermal limits during continuous operation duration described in RL-01|T|All|
+|RL-03|On target loss >2 seconds, The Turret shall return to a pre-defined home/search state without oscillation|D|STG-2&3|
 |RL-04|During a power interruption, The System shall transition current mode to STANDBY mode without manual reconfiguration|D|All|
 
 |ID|Requirement|Verification Method|Stage|
 |---|---|---|---|
 |SR-01|The E-STOP is a hardware cutoff of actuators and deterrent, independent of software|D|All|
-|SR-02|When a water deterrent is equipped, electronics described in TBD BOM shall be rated to >=IP54 or housed in enclosures rated to >=IP54|I|STG-3|
+|SR-02|When a water deterrent is equipped, electronics described in BOM shall be rated to >=IP54 or housed in enclosures rated to >=IP54|I|STG-3|
 |SR-03|The System shall power up in STANDBY with The Deterrent disabled (fail-safe default)|D|All|
 |SR-04|The System shall have no pinch points accessible that permit objects >=12mm|I|All|
 
@@ -127,7 +125,7 @@ External systems, users, hardware
 |ID|Requirement|Verification Method|Stage|
 |---|---|---|---|
 |ItR-01|The Deterrent must attach to Stage 1&2 implementation|D|STG-3|
-|ItR-02|The operator UI must connect over TBD protocol (USB, Ethernet)|D|STG-1|
+|ItR-02|The System must have an operator UI|D|STG-1|
 
 ### Constraints
 Regulatory, environmental 
@@ -136,7 +134,7 @@ Regulatory, environmental
 |CT-01|Power implementation shall be compatible with water based deterrent|SR-02|STG-3|
 |CT-02|Electrical noise must not cause compute resets or dropouts|CT-02|All|
 |CT-03|Operating temperature >=5 degrees celsius and <=40 degrees celsius|CT-03|All|
-|CT-04|Electronics in TBD BOM shall be rated to >=IP54|SR-02|STG-3|
+|CT-04|Electronics in BOM shall be rated to >=IP54|SR-02|STG-3|
 |CT-05|Where custom parts are necessary The System must be largely buildable on the Bambu Labs X1C 3D printer (256mm^3), printing in segments is possible|CT-05|All|
 |CT-06|The System shall use off the shelf parts where possible - noting custom PCB or manufacturing outside of methods described in CT-05 may be possible|CT-06|All|
 
@@ -303,7 +301,7 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 #### Stage 2 - Dual-Axis (Pan & Tilt) Test Cases
 |Test|Verifies|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|
 |---|---|---|---|---|---|
-|TC-STG2-01|PrR-01|T|Tracking loop running with a target present; loop timestamps logged|Median loop rate>= TBD Hz over >=60s|TE-2||
+|TC-STG2-01|PrR-01|T|Tracking loop running with a target present; loop timestamps logged|Median loop rate>= 30 Hz over >=60s|TE-2||
 |TC-STG2-02||||||
 |TC-STG2-03||||||
 |TC-STG2-04||||||
@@ -325,7 +323,6 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |TC-STG3-08||||||
 
 ## Risk Register
-### Risks/Likelihood/Impact/Mitigation (TODO: SASHA)
 |ID|Risk|Likelihood|Impact|Assessment|Mitigation|Stage|Status|
 |---|---|---|---|---|---|---|---|
 |RK-1|Data corruption & noise when transmitting USB through slip ring|Medium|High|Low fidelity, small scope test: Feed USB data through slip ring, check for data corruption & noise|Change implementation from USB to UART protocol|STG-1&2|Pending assessment|

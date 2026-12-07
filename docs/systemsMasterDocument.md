@@ -241,6 +241,7 @@ Controls/e-stop etc.
 | Design Decision | Rationale |
 |---|---|
 | Video Processor Board: Raspberry Pi 5 + AI HAT+ | Already had the RPi5, with sufficient compute for non-accelerated project functionality. AI HAT+ selected as we wanted to run the object detection/tracking onboard the system. Seemed to be the most suitable component at the time for achieving 30+ FPS and simplest to integrate with the RPi5. |
+| Camera: Raspberry Pi Camera Module 3 | Compatible with the RPi5, and able to capture frames at 30+ FPS |
 
 
 #### Software (TODO)
@@ -299,7 +300,7 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |TC-STG1-02|FR-05|D|Pan prototype with HMI connected|Operator commands 5 different pan positions from the HMI and the pan axis rotates to each|TE-1||
 |TC-STG1-03|PrR-04|T|Pan prototype; angle vs time logged|Commanded full speed sweep; measured angular velocity meets 1.67rad/s|TE-1||
 |TC-STG1-04|PrR-06|T|Pan prototype; soft and mechanical limits set; angle reference fitted|Total travel between the lesser of the hard and stop limits is >=180 degrees|TE-1||
-|TC-STG1-05|ItR-03|D|Nil|UI connects; sends commands and recieves telemetry; reconnects after a disconnect|TE-1||
+|TC-STG1-05|ItR-03|D|Nil|UI connects; sends commands and recieves telemetry; able to reconnect after a disconnect|TE-1||
 
 #### Stage 2 - Dual-Axis (Pan & Tilt) Test Cases
 |Test|Verifies|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|

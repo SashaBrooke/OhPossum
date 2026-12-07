@@ -126,9 +126,8 @@ Performance, reliability, safety.
 External systems, users, hardware 
 |ID|Requirement|Verification Method|Stage|
 |---|---|---|---|
-|ItR-01|All actuators shall accept TBD Hz PWM signals|I|All|
-|ItR-02|The Deterrent must attach to Stage 1&2 implementation|D|STG-3|
-|ItR-03|The operator UI must connect over TBD protocol (USB, Ethernet)|D|STG-1|
+|ItR-01|The Deterrent must attach to Stage 1&2 implementation|D|STG-3|
+|ItR-02|The operator UI must connect over TBD protocol (USB, Ethernet)|D|STG-1|
 
 ### Constraints
 Regulatory, environmental 
@@ -292,7 +291,6 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |TC-ALL-05|SR-01|D|A means to halt or hang the control software|With the software non-responsive, user pressing the E-STOP still removes power from the actuators and deterrent|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
 |TC-ALL-06|SR-03|D|System powered off|Power on 5 times; The System boots to STANDBY mode with the deterrent disabled every time|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
 |TC-ALL-07|SR-04|I|The System is fully assembled (for it's relevant engineering stage)|No accessible pinch point admits an object >=12mm at any time during operation|TE-1 (STG-1), TE-2 (STG-2) or TE-4 (STG-3)||
-|TC-ALL-08|ItR-01|I|Requrie datasheets|Every actuator accepts The System's PWM frequency (TBD Hz); values recorded|TE-3||
 #### Stage 1 - Pan-Axis (Single-Axis) Test Cases
 |Test|Verifies|Method|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|
 |---|---|---|---|---|---|---|
@@ -300,7 +298,7 @@ Verification runs in 3 staged efforts to match the build strategy: stage 1 verif
 |TC-STG1-02|FR-05|D|Pan prototype with HMI connected|Operator commands 5 different pan positions from the HMI and the pan axis rotates to each|TE-1||
 |TC-STG1-03|PrR-04|T|Pan prototype; angle vs time logged|Commanded full speed sweep; measured angular velocity meets 1.67rad/s|TE-1||
 |TC-STG1-04|PrR-06|T|Pan prototype; soft and mechanical limits set; angle reference fitted|Total travel between the lesser of the hard and stop limits is >=180 degrees|TE-1||
-|TC-STG1-05|ItR-03|D|Nil|UI connects; sends commands and recieves telemetry; able to reconnect after a disconnect|TE-1||
+|TC-STG1-05|ItR-02|D|Nil|UI connects; sends commands and recieves telemetry; able to reconnect after a disconnect|TE-1||
 
 #### Stage 2 - Dual-Axis (Pan & Tilt) Test Cases
 |Test|Verifies|Pre-Condition/Set-up|Acceptance Criteria|Environment|Result (Pass/Fail-Date)|

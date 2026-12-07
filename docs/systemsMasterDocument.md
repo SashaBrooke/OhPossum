@@ -234,6 +234,7 @@ Controls/e-stop etc.
 |Changed axle shaft/bottom plate interface design from threaded to sliding with fasteners|The sliding implementation improves assembly dramatically, it is also much easier to finely tune tolerances|
 |Removal of limit switch stand-offs|Once the distances between the top plate and bottom plate were correct, the stand-offs were no longer necessary, allowing for a more simple, elegant design|
 |1st stage pan-axis design is open to the environment|Due to water-based deterrents not being introduced till stage 3, it was not worth complicating the initial design and slowing progress to design for something not currently within scope. Especially because it is expected that it will be easy to retrofit|
+|Sinking bearing interface below top of top plate|There was a desire to reduce the overall height of the stage 1 design, this will minimise the total design footprint. Also, will likely make integration between stage 1 and 2 easier|
 
 ### Stage 2: Dual-Axis Design
 #### Electrical
